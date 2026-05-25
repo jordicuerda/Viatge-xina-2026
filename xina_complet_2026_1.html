@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viatge Xina · Agost 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --red:#C0392B;--gold:#D4A017;--ink:#1a1209;
+  --paper:#fdf6e3;--paper2:#f5ead0;--muted:#7a6a50;--light:#fffdf7;
+  --trip:#1565c0;--book:#003580;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Sans 3',sans-serif;font-weight:300;}
+a{color:inherit;}
+
+/* ── HERO ── */
+.hero{background:var(--ink);color:var(--paper);padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'中国';position:absolute;font-family:'Noto Serif SC',serif;font-size:16rem;opacity:.04;top:-1rem;left:50%;transform:translateX(-50%);color:var(--gold);pointer-events:none;}
+.hero-sub{font-family:'Noto Serif SC',serif;font-size:.95rem;letter-spacing:.3em;color:var(--gold);margin-bottom:1rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:400;line-height:1.1;}
+.hero-dates{font-size:.88rem;color:var(--muted);letter-spacing:.15em;margin-top:.8rem;}
+.hero-people{margin-top:1.5rem;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;}
+.pill{background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.3);color:var(--gold);padding:.25rem .85rem;border-radius:2rem;font-size:.8rem;}
+
+/* ── NAV ── */
+nav{background:var(--red);display:flex;overflow-x:auto;padding:0 1rem;gap:0;position:sticky;top:0;z-index:100;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.85rem 1rem;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;}
+nav a:hover{color:#fff;border-bottom-color:var(--gold);}
+
+/* ── SECTIONS ── */
+.sec{padding:3rem 1.5rem;max-width:960px;margin:0 auto;}
+.sec-alt{background:var(--paper2);}
+.sec-inner{max-width:960px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--red);margin-bottom:.2rem;}
+.sec-cn{font-family:'Noto Serif SC',serif;font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:.1em;}
+.divider{width:3rem;height:2px;background:var(--gold);margin-bottom:2rem;}
+.sec-label{font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin:0 0 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--paper2);}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-size:.64rem;font-weight:600;padding:2px 7px;border-radius:3px;vertical-align:middle;margin-left:4px;letter-spacing:.03em;}
+.badge-ok{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+.badge-pend{background:#fff8e1;color:#f57f17;border:1px solid #ffe082;}
+.badge-warn{background:#fff3e0;color:#e65100;border:1px solid #ffcc80;}
+.badge-flight{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;flex-direction:column;}
+.tl-row{display:grid;grid-template-columns:72px 1fr;position:relative;}
+.tl-row::before{content:'';position:absolute;left:35px;top:2.8rem;bottom:0;width:1px;background:var(--paper2);}
+.tl-row:last-child::before{display:none;}
+.tl-left{display:flex;flex-direction:column;align-items:center;padding-top:.4rem;}
+.tl-circle{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;flex-shrink:0;z-index:1;}
+.tl-right{padding:.4rem 0 2rem 1.2rem;}
+.tl-date{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.15rem;}
+.tl-city{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:.5rem;}
+.tl-items{list-style:none;display:flex;flex-direction:column;gap:.3rem;}
+.tl-items li{font-size:.87rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.55;}
+.tl-items li::before{content:'·';position:absolute;left:0;color:var(--gold);font-size:1.1rem;line-height:1.2;}
+.tl-items li strong{color:var(--ink);font-weight:600;}
+.tl-transport{margin-top:.6rem;display:inline-flex;align-items:center;gap:.4rem;background:var(--paper2);border-left:3px solid var(--gold);padding:.3rem .7rem;font-size:.78rem;color:var(--muted);border-radius:0 4px 4px 0;}
+.tl-alert{margin-top:.6rem;display:flex;gap:.5rem;background:#fff3e0;border-left:3px solid #e65100;padding:.5rem .8rem;font-size:.78rem;color:#e65100;border-radius:0 4px 4px 0;line-height:1.5;}
+.tl-booking{margin-top:.5rem;font-size:.73rem;background:var(--paper2);border-radius:4px;padding:.35rem .6rem;color:var(--muted);font-family:monospace;word-break:break-all;}
+.tl-booking strong{color:var(--ink);}
+
+/* ── VOLS TABLE ── */
+.sum-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+.sum-table th{text-align:left;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .7rem;border-bottom:2px solid var(--paper2);}
+.sum-table td{padding:.6rem .7rem;border-bottom:1px solid var(--paper2);vertical-align:top;line-height:1.5;}
+.sum-table tr:last-child td{border-bottom:none;}
+.sum-table tr:hover td{background:rgba(212,160,23,.04);}
+
+/* ── HOTELS GRID ── */
+.hotels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6rem;}
+.hcard{background:var(--light);border-radius:12px;overflow:hidden;border:1px solid var(--paper2);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.09);}
+.hcard-photo{position:relative;height:185px;overflow:hidden;background:var(--paper2);flex-shrink:0;}
+.hcard-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.hcard-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;}
+.hcard-ph .cn{font-family:'Noto Serif SC',serif;font-size:3.5rem;color:var(--muted);opacity:.5;}
+.hcard-ph .en{font-size:.72rem;color:var(--muted);letter-spacing:.1em;}
+.hbadge-city{position:absolute;top:.7rem;left:.7rem;background:var(--red);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:3px;}
+.hbadge-dates{position:absolute;bottom:.7rem;right:.7rem;background:rgba(26,18,9,.75);color:#fff;font-size:.65rem;padding:3px 8px;border-radius:3px;}
+.hcard-body{padding:1.1rem;flex:1;display:flex;flex-direction:column;gap:.6rem;}
+.hcard-name{font-family:'Playfair Display',serif;font-size:1rem;line-height:1.3;}
+.hcard-name small{display:block;font-family:'Source Sans 3',sans-serif;font-size:.73rem;color:var(--muted);font-style:italic;margin-top:.1rem;}
+.hcard-addr{font-size:.73rem;color:var(--muted);line-height:1.45;display:flex;gap:.3rem;}
+.hcard-addr span{flex:1;}
+.hcard-desc{font-size:.8rem;color:var(--muted);line-height:1.6;border-left:2px solid var(--gold);padding-left:.7rem;}
+.hfeats{display:flex;flex-wrap:wrap;gap:.28rem;}
+.hfeat{font-size:.67rem;background:var(--paper2);color:var(--muted);padding:2px 8px;border-radius:2rem;}
+.hfeat-ok{background:#e8f5e9;color:#2e7d32;}
+.hfeat-warn{background:#fff3e0;color:#e65100;}
+.checkin-row{display:flex;gap:.4rem;font-size:.73rem;color:var(--muted);}
+.ci-item{flex:1;background:var(--paper2);border-radius:4px;padding:.3rem .5rem;text-align:center;}
+.ci-item strong{display:block;color:var(--ink);font-size:.82rem;}
+.hcard-book{background:var(--paper2);border-radius:6px;padding:.5rem .75rem;font-size:.71rem;color:var(--muted);font-family:monospace;border-left:3px solid var(--gold);word-break:break-all;line-height:1.7;}
+.hcard-book strong{color:var(--ink);}
+.hcard-book .hwarn{color:#e65100;font-size:.67rem;}
+.hcard-links{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;}
+.hlink{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.48rem .5rem;border-radius:6px;font-size:.72rem;font-weight:600;text-decoration:none;transition:opacity .15s,transform .1s;}
+.hlink:hover{opacity:.85;transform:translateY(-1px);}
+.hlink-trip{background:var(--trip);color:#fff;}
+.hlink-book{background:var(--book);color:#fff;}
+
+/* ── TAXI ── */
+.taxi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;}
+.taxi-card{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden;border:1px solid var(--paper2);}
+.taxi-hdr{background:var(--ink);color:#fff;padding:.75rem 1.1rem;display:flex;justify-content:space-between;align-items:center;}
+.taxi-hdr-seq{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.1rem;}
+.taxi-hdr-city{font-family:'Noto Serif SC',serif;font-size:1rem;}
+.taxi-hdr-cn{font-family:'Noto Serif SC',serif;font-size:1.5rem;color:var(--gold);}
+.taxi-body{padding:1rem 1.1rem;}
+.cn-name{font-family:'Noto Sans SC',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.2rem;}
+.cn-addr{font-family:'Noto Sans SC',sans-serif;font-size:.79rem;color:#888;margin-bottom:.7rem;line-height:1.5;}
+.speech{background:#fff8e1;border:1px solid #f0d080;border-radius:8px;padding:.65rem .9rem;margin-bottom:.8rem;}
+.speech::before{content:'司机，请导航到：';display:block;font-family:'Noto Sans SC',sans-serif;font-size:.65rem;color:var(--red);font-weight:700;margin-bottom:.3rem;}
+.speech-cn{font-family:'Noto Sans SC',sans-serif;font-size:.88rem;line-height:1.8;}
+.qr-grid{border-top:1px solid var(--paper2);padding-top:.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+.qr-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;}
+.qr-lbl{font-size:.64rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#888;}
+.qr-sublbl{font-family:'Noto Sans SC',sans-serif;font-size:.59rem;color:#aaa;text-align:center;line-height:1.3;}
+.didi-sec{border-top:1px solid var(--paper2);margin-top:.8rem;padding-top:.8rem;}
+.didi-hdr{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;}
+.didi-badge-el{background:#ff6b35;color:#fff;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:3px;}
+.didi-lbl{font-size:.7rem;color:#888;}
+.didi-txt{font-family:'Noto Sans SC',sans-serif;font-size:.83rem;color:var(--ink);background:#fff3f0;border:1px solid #ffd0b8;border-radius:6px;padding:.52rem .72rem;line-height:1.8;cursor:pointer;transition:background .15s;}
+.didi-txt:hover{background:#ffe8dc;}
+.copy-hint{font-size:.61rem;color:#ff6b35;margin-top:.22rem;text-align:right;}
+.copied-ok{display:none;font-size:.64rem;color:#2e7d32;text-align:right;margin-top:.2rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:var(--muted);text-align:center;padding:2rem;font-size:.78rem;letter-spacing:.05em;}
+footer span{color:var(--gold);}
+
+@media(max-width:600px){
+  .hotels-grid,.taxi-grid{grid-template-columns:1fr;}
+  .hcard-links{grid-template-columns:1fr 1fr;}
+  .qr-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-sub">旅行计划 · Pla de Viatge</div>
+  <h1>Xina · Agost 2026</h1>
+  <p class="hero-dates">1 AGOST — 15 AGOST · 14 DIES · 5 VIATGERS</p>
+  <div class="hero-people">
+    <span class="pill">Jordi</span><span class="pill">Ana Belén</span>
+    <span class="pill">Anna</span><span class="pill">Marc</span><span class="pill">Pablo</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#itinerari">📅 Itinerari</a>
+  <a href="#vols">✈️ Vols</a>
+  <a href="#hotels">🏨 Hotels</a>
+  <a href="#taxi">🚕 Taxi / Maps</a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     ITINERARI
+═══════════════════════════════════════ -->
+<section id="itinerari" class="sec">
+  <div class="sec-title">Itinerari dia a dia</div>
+  <div class="sec-cn">每日行程安排</div>
+  <div class="divider"></div>
+  <div class="timeline">
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D1</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Divendres 1 Agost</div>
+        <div class="tl-city">Barcelona → Beijing ✈️</div>
+        <ul class="tl-items">
+          <li><strong>Vol ZH1994</strong> Shenzhen Airlines · BCN 12:30 → PEK 5:45+1 <span class="badge badge-ok">✓ Booking 40-838495090</span></li>
+          <li>Ref. reserva: <strong>QFE9VZ</strong> · PIN 2537</li>
+          <li>Bitllets: Jordi ·4195 · Ana ·4196 · Anna ·4197 · Pablo ·4198</li>
+          <li>⚠️ <strong>Marc no surt de Barcelona</strong> — vol separat pendent de confirmar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D2</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dissabte 2 Agost — Arribada 5:45</div>
+        <div class="tl-city">Beijing 北京</div>
+        <ul class="tl-items">
+          <li>Arribada PEK 5:45 · Trasllat a Ruierwei Hotel (Beijing West Station, 2 min a peu)</li>
+          <li>Check-in: <strong>Ruierwei Hotel Chain</strong> <span class="badge badge-ok">✓ Trip 1598734110896771</span></li>
+          <li>Descans fins a les 7:00 · Esmorzar ràpid</li>
+          <li><strong>7:30 · Plaça Tian'anmen + Ciutat Prohibida</strong> · 3–4 hores · 4 adults + 1 nen <span class="badge badge-ok">✓ Viator 1397821391</span></li>
+          <li>Opció: Ciudad Prohibida + Plaza Tian'anmen 07:30 · Entrada anticipada</li>
+          <li>Tarda: Passeig pels llacs de <strong>Houhai</strong> o per <strong>Wangfujing</strong></li>
+        </ul>
+        <div class="tl-alert">⚠️ Entrada 7:30 — sortir de l'hotel a les 6:45 com a molt tard (taxi o metro)</div>
+        <div class="tl-booking"><strong>Hotel:</strong> TRIP 1598734110896771 (PIN 3911) · 1598734110896769 (PIN 8839)<br><strong>Viator:</strong> 1397821391 · Plaça Tian'anmen + Ciutat Prohibida · 7:30h</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D3</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Diumenge 3 Agost</div>
+        <div class="tl-city">Beijing 北京 — Gran Muralla Mutianyu 🏯</div>
+        <ul class="tl-items">
+          <li><strong>9:50 · Punt de trobada</strong> — Metro <strong>Línia 2, Estació Dongzhimen, sortida C</strong></li>
+          <li>Adreça: 中国北京市东城区东直门 WCRM+9X7 (CP 100007)</li>
+          <li><strong>10:00–19:00 · Tour Gran Muralla Mutianyu en espanyol · 9 hores · 5 adults</strong> <span class="badge badge-ok">✓ GetYourGuide GYG32MGLXWMY</span></li>
+          <li>Proveïdor: <strong>Beijing Mubus</strong> · +86 159 1027 3599</li>
+          <li>⚠️ Portar <strong>passaport</strong> — indicar noms i núm. de passaport de tots els membres</li>
+          <li>⚠️ Pagament de <strong>252,30€</strong> es carregarà automàticament el <strong>31 de juliol de 2026</strong></li>
+          <li>Cancel·lació gratuïta fins les 10:00 del <strong>2 d'agost de 2026</strong></li>
+          <li>L'activitat acaba al mateix punt de partida (Estació Dongzhimen)</li>
+          <li>Tarda lliure: Temple del Cel o mercat Panjiayuan</li>
+          <li>Sopar d'ànec laquejat de Pequín 🦆</li>
+        </ul>
+        <div class="tl-alert">⚠️ Cobro automàtic 252,30€ el 31 juliol · Cancel·lació gratuïta fins 2 agost 10:00 · Portar passaport</div>
+        <div class="tl-booking"><strong>GetYourGuide:</strong> GYG32MGLXWMY · PIN 4Jj3bs@M · <strong>Beijing Mubus:</strong> +86 159 1027 3599</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D4</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dilluns 4 Agost</div>
+        <div class="tl-city">Beijing — Temple del Cel · Tren nocturn 🚄</div>
+        <ul class="tl-items">
+          <li>Matí: <strong>Plaça Tian'anmen, Ciutat Prohibida</strong></li>
+          <li>Tarda: <strong>Temple del Cel</strong> i passejada pel barri</li>
+          <li>Vespre: Tren nocturn Beijing → Xi'an <span class="badge badge-pend">⏳ Disponible ~5 juny</span></li>
+        </ul>
+        <div class="tl-transport">🚄 Tren nocturn Beijing West → Xi'an North · ~5–6h · Pendent reserva</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D5</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dimarts 5 Agost — Arribada Xi'an</div>
+        <div class="tl-city">Xi'an 西安</div>
+        <ul class="tl-items">
+          <li>Arribada Xi'an North. Check-in <strong>MEHOOD ELEGANT Hotel</strong> <span class="badge badge-ok">✓ Trip 1598734134235238</span></li>
+          <li>L'hotel és al <strong>Barri Musulmà (Huimin Street)</strong> — tot a peu!</li>
+          <li>Tarda: <strong>Muralla antiga</strong> en bicicleta (14 km) — obre a les 8:00</li>
+          <li>Vespre: Passeig pel <strong>Barri Musulmà</strong> — roujiamo, pa nan, pomelos</li>
+        </ul>
+        <div class="tl-booking"><strong>Hotel:</strong> TRIP 1598734134235238 (PIN 1425) · 1598734134235258 (PIN 6229)</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D6</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dimecres 6 Agost ⚠️ Dia apretàt</div>
+        <div class="tl-city">Xi'an → Zhangjiajie ✈️</div>
+        <ul class="tl-items">
+          <li>7:30 · Esmorzar al barri musulmà</li>
+          <li>8:30 · <strong>Guerrers de Terracota</strong> (admissió 8:30–17:00, incl. Lishan Garden) <span class="badge badge-ok">✓ Trip 1598739236854378</span></li>
+          <li>Fosses 1, 2 i 3 · Sala carros de bronze · Jardí Lishan</li>
+          <li>15:30 · Tornada hotel, recollida maletes</li>
+          <li><strong>17:15 màxim: taxi cap a l'aeroport XIY</strong> (~45 min)</li>
+          <li>20:25 · Vol <strong>MU2431</strong> China Eastern XIY→DYG <span class="badge badge-ok">✓ Booking 40-838263193</span></li>
+          <li>Ref. <strong>NC6C8D</strong> · PIN 7304 · Jordi ·5510 · Ana ·5511 · Anna ·5512 · Marc ·5513 · Pablo ·5514</li>
+        </ul>
+        <div class="tl-alert">⚠️ Sortida de l'hotel NO més tard de les 17:15 per arribar a XIY a les 18:00</div>
+        <div class="tl-booking"><strong>Guerrers:</strong> Trip 1598739236854378 (PIN 5170) · <strong>Vol:</strong> Booking 40-838263193 (PIN 7304)</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D7</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dijous 7 Agost</div>
+        <div class="tl-city">Zhangjiajie 张家界 — Wulingyuan</div>
+        <ul class="tl-items">
+          <li>Hotel: <strong>Yishu Yihua Inn</strong> (Wulingyuan) <span class="badge badge-ok">✓ Booking 6401181132</span></li>
+          <li>Parc Nacional: <strong>Yuanjiajie</strong> i <strong>Tianzi Mountain</strong> — paisatges Avatar</li>
+          <li>Bailong Elevator — la telecadira exterior més alta del món</li>
+        </ul>
+        <div class="tl-alert">📞 Avisar l'hotel 2 dies abans si voleu el trasllat aeroport (vehicle 7 places, 150¥)</div>
+        <div class="tl-booking"><strong>Hotel:</strong> Booking 6401181132 (PIN 8993)</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D8</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Divendres 8 Agost</div>
+        <div class="tl-city">Zhangjiajie — Tianmen Mountain 🚠</div>
+        <ul class="tl-items">
+          <li>2a nit: <strong>Yishu Yihua Inn</strong> <span class="badge badge-ok">✓ Booking 6401181132</span></li>
+          <li><strong>Tianmen Mountain</strong>: telecadira, camins i passarel·les de vidre</li>
+          <li>999 graons fins a la Porta del Cel (Heaven's Gate)</li>
+          <li>Vespre: trasllat a Zhangjiajie ciutat → <strong>Breeze Alley Inn</strong> <span class="badge badge-ok">✓ Booking 6932401683</span></li>
+        </ul>
+        <div class="tl-booking"><strong>Hotel nit:</strong> Booking 6932401683 (PIN 6252) · Lane 2, Zhaojiayuan, 9 Dayong Road</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D9</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dissabte 9 Agost</div>
+        <div class="tl-city">Zhangjiajie → Fenghuang 🚄</div>
+        <ul class="tl-items">
+          <li>10:38 · Tren <strong>Zhangjiajiexi → Fenghuang</strong> · Arr. 11:36 <span class="badge badge-pend">⏳ Pendent reserva</span></li>
+          <li>Tarda: <strong>Fenghuang (凤凰古城)</strong> — Ciutat Antiga del Fènix</li>
+          <li>Passeig riu Tuojiang · Pont del Vent i la Pluja · Cases fusta sobre el riu</li>
+          <li>Hotel: <strong>Lingxi Riverview Boutique Homestay</strong> <span class="badge badge-ok">✓ Booking 5527691067</span></li>
+        </ul>
+        <div class="tl-transport">🚄 Tren Zhangjiajiexi → Fenghuang 10:38–11:36 · Pendent reserva</div>
+        <div class="tl-booking"><strong>Hotel:</strong> Booking 5527691067 (PIN 1795) · No. 231 Golden Home</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D10</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Diumenge 10 Agost</div>
+        <div class="tl-city">Fenghuang → Longji Rice Terraces → Yangshuo 🚗</div>
+        <ul class="tl-items">
+          <li>Matí: última passejada per Fenghuang antic</li>
+          <li><strong>Cotxe privat</strong>: Fenghuang → Longji Rice Terraces (Guangxi) <span class="badge badge-pend">⏳ Pendent reserva</span></li>
+          <li><strong>Longji Rice Terraces (龙脊梯田)</strong>: terrasses d'arròs de Longsheng, vistes panoràmiques</li>
+          <li>Continuació cap a <strong>Yangshuo</strong> · Check-in Yangshuo River View Hotel <span class="badge badge-ok">✓ Booking 6932478805</span></li>
+        </ul>
+        <div class="tl-transport">🚗 Cotxe privat Fenghuang → Longji → Yangshuo · Pendent reserva</div>
+        <div class="tl-booking"><strong>Hotel:</strong> Booking 6932478805 (PIN 9437)</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D11</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dilluns 11 Agost</div>
+        <div class="tl-city">Yangshuo 阳朔 → Tren nocturn Shanghai</div>
+        <ul class="tl-items">
+          <li>Matí: <strong>West Street</strong> i ruta en bici per la <strong>Ten Mile Gallery</strong></li>
+          <li>Migdia: Navegació pel riu <strong>Yulong</strong> en rai de bambú</li>
+          <li>Tarda/Vespre: Espectacle <strong>Impression Liu Sanjie</strong> (recomanat)</li>
+          <li>Tren nocturn Guilin → Shanghai <span class="badge badge-pend">⏳ Pendent · ~disponible 12 juny</span></li>
+        </ul>
+        <div class="tl-transport">🚄 Tren nocturn Guilin → Shanghai · Pendent reserva (~disponible 12 juny)</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D12</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dimarts 12 Agost — Arribada Shanghai</div>
+        <div class="tl-city">Shanghai 上海</div>
+        <ul class="tl-items">
+          <li>Arribada Shanghai. Check-in <strong>B&B People's Square</strong> <span class="badge badge-ok">✓ Booking 6749421228</span></li>
+          <li>Matí/migdia lliure — descansar i instal·lar-se</li>
+          <li><strong>17:00 · Free Tour Shanghai</strong> en anglès <span class="badge badge-ok">✓ Civitatis A36507146</span></li>
+          <li>Punt de trobada: <strong>Sortida 3 del metro People's Square</strong> — davant la Sala d'Exposicions d'Urbanisme de Shanghai, cantonada Av. Renmin i Mid Xizhang Rd.</li>
+          <li>El guia espera amb un <strong>paraigua groc</strong> · Arribar 10 min abans · Portar efectiu per la propina (10–15€/persona recomanat)</li>
+          <li>Reserva: Ana Buenacasa · remolinoazul@yahoo.es · (+34) 619601903</li>
+          <li>Proveïdor: Free Tours China · +86 13621640860</li>
+        </ul>
+        <div class="tl-alert">🎫 Free Tour: sortida 3 metro People's Square a les 17:00 — no arribar tard! Portar efectiu per la propina.</div>
+        <div class="tl-booking"><strong>Hotel:</strong> Booking 6749421228 (PIN 5682) · <strong>Free Tour:</strong> Civitatis A36507146 · 5 adults · 0€</div>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D13</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dimecres 13 Agost</div>
+        <div class="tl-city">Shanghai 上海</div>
+        <ul class="tl-items">
+          <li><strong>Concessió Francesa</strong> — cafès, botigues vintage, platans</li>
+          <li><strong>Jardí Yuyuan</strong> i bazar xinès</li>
+          <li><strong>Temple Jing'an</strong></li>
+          <li>Opció excursió d'un dia a Suzhou o Hangzhou (45 min en tren)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D14</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Dijous 14 Agost</div>
+        <div class="tl-city">Shanghai 上海 — Últim dia</div>
+        <ul class="tl-items">
+          <li>Mercat Yu Garden · Compres Nanjing Road</li>
+          <li>Gastronomia: <strong>xiao long bao</strong> (Din Tai Fung), dim sum, creps de Shanghai</li>
+          <li>Vespre lliure · Còctel amb vistes al Bund</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-left"><div class="tl-circle">D15</div></div>
+      <div class="tl-right">
+        <div class="tl-date">Divendres 15 Agost</div>
+        <div class="tl-city">Shanghai → Barcelona ✈️</div>
+        <ul class="tl-items">
+          <li>Vol PVG 10:05 → BCN 23:35 <span class="badge badge-ok">✓ Booking 40-838495090</span></li>
+          <li>Jordi ·4195 · Ana ·4196 · Anna ·4197 · Pablo ·4198 · Marc ·5512</li>
+          <li>⚠️ Sortida cap a PVG: <strong>màx. 7:00</strong> (45 min de l'hotel)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     VOLS
+═══════════════════════════════════════ -->
+<div class="sec-alt">
+<section id="vols" class="sec">
+  <div class="sec-title">Vols</div>
+  <div class="sec-cn">航班信息</div>
+  <div class="divider"></div>
+  <table class="sum-table">
+    <thead>
+      <tr><th>Data</th><th>Vol</th><th>Ruta</th><th>Horari</th><th>Reserva</th><th>Viatgers</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 Ag.</td>
+        <td><span class="badge badge-flight">ZH1994</span></td>
+        <td>BCN → PEK</td>
+        <td>12:30 → 5:45+1</td>
+        <td><code>40-838495090</code> PIN 2537<br>Ref. <strong>QFE9VZ</strong></td>
+        <td>Jordi, Ana, Anna, Pablo</td>
+      </tr>
+      <tr>
+        <td>6 Ag.</td>
+        <td><span class="badge badge-flight">MU2431</span></td>
+        <td>XIY → DYG</td>
+        <td>20:25 → 21:55</td>
+        <td><code>40-838263193</code> PIN 7304<br>Ref. <strong>NC6C8D</strong></td>
+        <td>Jordi, Ana, Anna, Marc, Pablo</td>
+      </tr>
+      <tr>
+        <td>15 Ag.</td>
+        <td><span class="badge badge-flight">—</span></td>
+        <td>PVG → BCN</td>
+        <td>10:05 → 23:35</td>
+        <td><code>40-838495090</code> PIN 2537<br>Ref. <strong>QFE9VZ</strong></td>
+        <td>Jordi, Ana, Anna, Pablo, Marc</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:.77rem;color:var(--muted);margin-top:1rem;">⚠️ Marc no surt de Barcelona el dia 1. Confirmar el seu vol d'anada per separat.</p>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HOTELS
+═══════════════════════════════════════ -->
+<section id="hotels" class="sec">
+  <div class="sec-title">Hotels</div>
+  <div class="sec-cn">酒店信息</div>
+  <div class="divider"></div>
+  <div class="hotels-grid">
+
+    <!-- BEIJING -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://ak-d.tripcdn.com/images/hotel/1000000/920/91601ed0-7578-4f3b-a62e-5a6e0af69d7f.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>北京</div><div class=\'en\'>BEIJING</div></div>'" alt="">
+        <div class="hbadge-city">Beijing · 北京</div>
+        <div class="hbadge-dates">2–4 Agost · 2 nits</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">Ruierwei Hotel Chain<small>Beijing West Railway Station</small></div>
+        <div class="hcard-addr">📍<span>No. 116-2 Lianhuachi East Road, Fengtai District, Beijing 100055</span></div>
+        <div class="hcard-desc">Hotel de pressupost a 2 minuts a peu de Beijing West Station (nord). Restaurant, centre de negocis i sales de reunions. El personal pot gestionar reserves de tren i vol.</div>
+        <div class="hfeats">
+          <span class="hfeat">🚉 2 min estació West</span><span class="hfeat">🍽️ Restaurant</span>
+          <span class="hfeat">📶 WiFi gratuït</span><span class="hfeat">🅿️ Aparcament</span>
+          <span class="hfeat hfeat-warn">⚠️ Sense articles higiene</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>13:00</strong>Check-out</div>
+          <div class="ci-item"><strong>34 km</strong>PEK</div>
+        </div>
+        <div class="hcard-book">
+          <strong>TRIP:</strong> 1598734110896771 (PIN 3911)<br>
+          <strong>TRIP:</strong> 1598734110896769 (PIN 8839)<br>
+          <span class="hwarn">⚠️ 106€ pagats — pendents de retorn</span>
+        </div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/beijing-hotel-detail-1726454/ruierwei-hotel-chain/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/ruierwei-hotel-chain-beijing-west-railway-station.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- XI'AN -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://ak-d.tripcdn.com/images/hotel/1000000/920/cf6fb0a0-9a2b-4abc-8958-d5defc7bf28e.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>西安</div><div class=\'en\'>XI\'AN</div></div>'" alt="">
+        <div class="hbadge-city">Xi'an · 西安</div>
+        <div class="hbadge-dates">5–6 Agost · 1 nit</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">MEHOOD ELEGANT Hotel<small>Bell &amp; Drum Tower · Huimin Street</small></div>
+        <div class="hcard-addr">📍<span>No. 79 West Street, Lianhu District, Xi'an, Shaanxi</span></div>
+        <div class="hcard-desc">Hotel boutique 4★ disseny Tang. Barri Musulmà davant, Muralla a 5 min a peu. 9.4/10 per l'amabilitat del personal. Fideus nocturns, esmorzar bufet per emportar, gimnàs 24h.</div>
+        <div class="hfeats">
+          <span class="hfeat hfeat-ok">⭐ 9.4/10</span><span class="hfeat">🕌 Barri Musulmà davant</span>
+          <span class="hfeat">🏯 5 min Muralla</span><span class="hfeat">🏋️ Gimnàs + Ioga</span>
+          <span class="hfeat">🍜 Fideus nocturns</span><span class="hfeat">🅿️ Aparcament gratuït</span>
+          <span class="hfeat">🤖 Servei robot</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>35 km</strong>XIY</div>
+        </div>
+        <div class="hcard-book">
+          <strong>TRIP:</strong> 1598734134235238 (PIN 1425)<br>
+          <strong>TRIP:</strong> 1598734134235258 (PIN 6229)
+        </div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/xi-an-hotel-detail-5317481/mehood-elegant-hotel/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/mehood-elegant-xian-bell-drum-tower-huimin-street.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WULINGYUAN -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://ak-d.tripcdn.com/images/hotel/1000000/920/7ff87f44-d3fe-4bf8-85f9-c2ae2dc2e2da.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>武陵源</div><div class=\'en\'>WULINGYUAN</div></div>'" alt="">
+        <div class="hbadge-city">Zhangjiajie · Wulingyuan</div>
+        <div class="hbadge-dates">6–8 Agost · 2 nits</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">Yishu Yihua Inn<small>Wulingyuan National Forest Park</small></div>
+        <div class="hcard-addr">📍<span>No. 11 Heiqigoumen, Wujiayu Community, Jundi Rd., Wulingyuan 427400</span></div>
+        <div class="hcard-desc">100 m de l'estació d'autobús de Wulingyuan, porta est del parc. Personal anglès, mapes personalitzats, reserves d'entrades amb descompte. Esmorzar al terrat amb vistes als pilars de pedra.</div>
+        <div class="hfeats">
+          <span class="hfeat hfeat-ok">⭐ Personal excel·lent</span><span class="hfeat">🌲 Porta parc</span>
+          <span class="hfeat">🗺️ Mapes personalitzats</span><span class="hfeat">🌅 Terrat amb vistes</span>
+          <span class="hfeat">🍜 Esmorzar inclòs</span><span class="hfeat">🌐 Personal en anglès</span>
+          <span class="hfeat hfeat-warn">⚠️ Trasllat: avisar 2 dies abans (150¥)</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>29 km</strong>DYG</div>
+        </div>
+        <div class="hcard-book">
+          <strong>Booking:</strong> 6401181132 (PIN 8993)<br>
+          <span class="hwarn">⚠️ Trucar per confirmar trasllat DYG (7 places)</span>
+        </div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/zhangjiajie-hotel-detail-18055296/yishu-yihua-inn/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/yishu-yihua-inn-zhangjiajie.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREEZE ALLEY -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/breeze-alley-zhangjiajie.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>张家界</div><div class=\'en\'>ZHANGJIAJIE</div></div>'" alt="">
+        <div class="hbadge-city">Zhangjiajie · Ciutat</div>
+        <div class="hbadge-dates">8–9 Agost · 1 nit</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">Breeze Alley Inn<small>Prop telecadira Tianmen Mountain</small></div>
+        <div class="hcard-addr">📍<span>Lane 2, Zhaojiayuan, 9 Dayong Road, Yongding District, Zhangjiajie 427000</span></div>
+        <div class="hcard-desc">Valorat 9.7/10 a Booking, 9.9 en ubicació. A 2 min en cotxe de la telecadira de Tianmen. Personal anglès (Lucian), planificació itineraris i entrades amb descompte. Molt valorat per l'atenció personalitzada.</div>
+        <div class="hfeats">
+          <span class="hfeat hfeat-ok">⭐ 9.7/10 Booking</span><span class="hfeat hfeat-ok">📍 9.9/10 Ubicació</span>
+          <span class="hfeat">🌐 Personal en anglès</span><span class="hfeat">🎫 Entrades descompte</span>
+          <span class="hfeat">🚠 2 min telecadira Tianmen</span><span class="hfeat">📶 WiFi gratuït</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>Tren</strong>10:38→FHQ</div>
+        </div>
+        <div class="hcard-book"><strong>Booking:</strong> 6932401683 (PIN 6252)</div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/zhangjiajie-hotel-detail-5917404/breeze-alley-inn/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/xiao-wu-ding-inn.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FENGHUANG -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/lingxi-fenghuang.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>凤凰</div><div class=\'en\'>FENGHUANG</div></div>'" alt="">
+        <div class="hbadge-city">Fenghuang · 凤凰古城</div>
+        <div class="hbadge-dates">9–10 Agost · 1 nit</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">Lingxi Riverview Boutique Homestay<small>Phoenix Ancient Town · Riu Tuojiang</small></div>
+        <div class="hcard-addr">📍<span>No. 231 Golden Home, 416200 Fenghuang, Hunan</span></div>
+        <div class="hcard-desc">Boutique disseny Ming/Qing al casc antic, vores del riu Tuojiang. Personal bilingüe, recollida gratuïta a l'estació, organitza excursions. Vestit fotogràfic tradicional inclòs.</div>
+        <div class="hfeats">
+          <span class="hfeat hfeat-ok">⭐ 8/10</span><span class="hfeat">🌊 Vistes riu Tuojiang</span>
+          <span class="hfeat">🏛️ Casc antic Ming/Qing</span><span class="hfeat">🚉 Recollida estació gratuïta</span>
+          <span class="hfeat">🍳 Esmorzar bufet</span><span class="hfeat">🌐 Personal en anglès</span>
+          <span class="hfeat">👘 Vestit tradicional gratis</span><span class="hfeat">🏋️ Gimnàs</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>32 km</strong>aeroport</div>
+        </div>
+        <div class="hcard-book">
+          <strong>Booking:</strong> 5527691067 (PIN 1795)<br>
+          <span class="hwarn">⚠️ Avisar hora d'arribada amb antelació</span>
+        </div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/fenghuang-hotel-detail-117014477/lingqian-river-view-hotel-phoenix-ancient-city-br/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/ling-qian-jiang-jing-min-su-feng-huang-gu-cheng-dian.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- YANGSHUO -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/yangshuo-river-view.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>阳朔</div><div class=\'en\'>YANGSHUO</div></div>'" alt="">
+        <div class="hbadge-city">Yangshuo · 阳朔</div>
+        <div class="hbadge-dates">10–11 Agost · 1 nit</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">Yangshuo River View Hotel<small>West Street · Riu Li</small></div>
+        <div class="hcard-addr">📍<span>No. 25 Binjiang Road, Yangshuo, Guilin 541900, Guangxi</span></div>
+        <div class="hcard-desc">Vistes directes al riu Li, 2 min a peu de West Street. 8.9/10. Lloguer de bicicletes al vestíbul, tour desk per excursions, restaurant i bar. Habitacions amb parquet i vistes a les muntanyes karst.</div>
+        <div class="hfeats">
+          <span class="hfeat hfeat-ok">⭐ 8.9/10</span><span class="hfeat">🌊 Vistes riu Li</span>
+          <span class="hfeat">🚴 2 min West Street</span><span class="hfeat">🚲 Lloguer bicicletes</span>
+          <span class="hfeat">🛶 Rutes bambú prop</span><span class="hfeat">🍽️ Restaurant + Bar</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>34 km</strong>Guilin</div>
+        </div>
+        <div class="hcard-book"><strong>Booking:</strong> 6932478805 (PIN 9437)</div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/yangshuo-hotel-detail-2421428/yangshuo-river-view-hotel/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/yang-shuo-wang-jiang-lou-jiu-dian.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHANGHAI -->
+    <div class="hcard">
+      <div class="hcard-photo">
+        <img src="https://ak-d.tripcdn.com/images/hotel/1000000/920/bb-peoples-square-shanghai.jpg"
+          onerror="this.parentNode.innerHTML='<div class=\'hcard-ph\'><div class=\'cn\'>上海</div><div class=\'en\'>SHANGHAI</div></div>'" alt="">
+        <div class="hbadge-city">Shanghai · 上海</div>
+        <div class="hbadge-dates">12–15 Agost · 3 nits</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-name">B&amp;B · People's Square Branch<small>Huangpu District, Shanghai</small></div>
+        <div class="hcard-addr">📍<span>Zona People's Square (人民广场), Huangpu District, Shanghai</span></div>
+        <div class="hcard-desc">Centre de Shanghai, districte Huangpu. Metro People's Square a pocs minuts, accés directe a El Bund, Nanjing Road i Concessió Francesa. Check-out 15 Ag.: sortir cap PVG màx. 7:00.</div>
+        <div class="hfeats">
+          <span class="hfeat">🏙️ Centre Shanghai</span><span class="hfeat">🚇 Metro People's Square</span>
+          <span class="hfeat">🛍️ Nanjing Road</span><span class="hfeat">🌉 15 min El Bund</span>
+          <span class="hfeat hfeat-warn">⚠️ 45 min fins a PVG — sortir 7:00 el dia 15</span>
+        </div>
+        <div class="checkin-row">
+          <div class="ci-item"><strong>14:00</strong>Check-in</div>
+          <div class="ci-item"><strong>12:00</strong>Check-out</div>
+          <div class="ci-item"><strong>45 km</strong>PVG</div>
+        </div>
+        <div class="hcard-book"><strong>Booking:</strong> 6749421228 (PIN 5682)</div>
+        <div class="hcard-links">
+          <a class="hlink hlink-trip" href="https://www.trip.com/hotels/shanghai-hotel-detail-6749421/bb-peoples-square-branch/" target="_blank">✈ Trip.com</a>
+          <a class="hlink hlink-book" href="https://www.booking.com/hotel/cn/bb-peoples-square-shanghai.html" target="_blank">🏨 Booking</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TAXI / MAPS
+═══════════════════════════════════════ -->
+<div class="sec-alt">
+<div class="sec-inner" id="taxi">
+  <div class="sec-title">Targetes per als taxistes</div>
+  <div class="sec-cn">出租车卡片 · 高德 · 百度 · 滴滴</div>
+  <div class="divider"></div>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;">
+    Ensenya la pantalla al conductor i assenyala el text en xinès. Escaneja el QR d'<strong>Amap (高德)</strong> o <strong>Baidu</strong> per navegar. Per a <strong>DiDi</strong>, prem el text taronja per copiar-lo i enganxa'l a l'app. <strong>Google Maps no funciona a la Xina.</strong>
+  </p>
+  <div class="taxi-grid" id="taxiGrid"></div>
+</div>
+</div>
+
+<footer>
+  Viatge Xina · Agost 2026 · <span>5 viatgers · 14 dies</span> · Document d'ús personal
+</footer>
+
+<script>
+const taxis = [
+  {seq:"Beijing · 00",city:"Gran Muralla — Punt trobada",cityCn:"东直门地铁C出口",name:"东直门地铁站C出口（长城集合点）",addr:"北京市东城区东直门，地铁2号线东直门站C出口，邮政编码100007",speech:"请带我去东直门地铁站C出口，东城区，谢谢！就是长城旅游集合点。",didi:"目的地：北京市东城区东直门地铁站C出口 邮编100007",amapLng:"116.434592",amapLat:"39.941020",amapName:"东直门地铁站C出口",baiduName:"东直门地铁站C出口"},
+  {seq:"Beijing · 01 · Tian'anmen",city:"Tian'anmen + Ciutat Prohibida",cityCn:"天安门",name:"天安门广场 故宫博物院午门",addr:"北京市东城区天安门广场，故宫博物院南门午门，邮政编码100006",speech:"请带我去天安门广场，故宫博物院南门午门，我们有7:30的门票，谢谢！",didi:"目的地：北京市东城区天安门广场 故宫博物院午门 邮编100006",amapLng:"116.397026",amapLat:"39.916344",amapName:"天安门广场故宫午门"},
+  {seq:"Beijing · 02 · Hotel",city:"Beijing Hotel",cityCn:"北京",name:"瑞尔维连锁酒店（北京西站）",addr:"北京市丰台区莲花池东路116-2号，北京西站附近",speech:"请带我去北京西站附近的瑞尔维连锁酒店，莲花池东路，谢谢！",didi:"目的地：北京市丰台区 莲花池东路116-2号 瑞尔维连锁酒店 北京西站店",amapLng:"116.322056",amapLat:"39.894931",amapName:"瑞尔维连锁酒店北京西站",baiduName:"北京西站"},
+  {seq:"Xi'an · 02",city:"Xi'an Hotel",cityCn:"西安酒店",name:"美豪雅致酒店（西安钟鼓楼回民街）",addr:"陕西省西安市莲湖区西大街79号，回民街北院门附近",speech:"请带我去西安市莲湖区西大街79号，美豪雅致酒店，钟鼓楼回民街那边，谢谢！",didi:"目的地：西安市莲湖区西大街79号 美豪雅致酒店 钟鼓楼回民街店",amapLng:"108.940174",amapLat:"34.266667",amapName:"美豪雅致酒店西安钟鼓楼",baiduName:"西安钟鼓楼回民街"},
+  {seq:"Xi'an · 03",city:"Aeroport XIY",cityCn:"西安机场",name:"西安咸阳国际机场",addr:"陕西省咸阳市渭城区底张镇，距西安市区约50公里",speech:"我要赶飞机！请尽快送我去西安咸阳国际机场，谢谢，很急！",didi:"目的地：西安咸阳国际机场（XIY），咸阳市渭城区底张镇",amapLng:"108.751574",amapLat:"34.437122",amapName:"西安咸阳国际机场",baiduName:"西安咸阳国际机场"},
+  {seq:"Xi'an · 04",city:"Guerrers Terracota",cityCn:"兵马俑",name:"秦始皇帝陵博物院（兵马俑景区）",addr:"陕西省西安市临潼区秦陵北路，距市区约50公里",speech:"请带我去临潼区的秦始皇帝陵博物院，就是兵马俑景区，谢谢！",didi:"目的地：西安市临潼区 秦始皇帝陵博物院（兵马俑）秦陵北路",amapLng:"109.278945",amapLat:"34.384667",amapName:"秦始皇帝陵博物院",baiduName:"兵马俑景区"},
+  {seq:"Zhangjiajie · 05",city:"Wulingyuan Hotel",cityCn:"武陵源",name:"艺墅宜花民宿（武陵源核心景区）",addr:"湖南省张家界市武陵源区军地路吴家峪社区黑旗沟门11号",speech:"请带我去武陵源区军地路黑旗沟门11号，艺墅宜花民宿，谢谢！",didi:"目的地：张家界市武陵源区军地路11号 艺墅宜花民宿 武陵源景区",amapLng:"110.550560",amapLat:"29.345678",amapName:"武陵源核心景区",baiduName:"武陵源景区"},
+  {seq:"Zhangjiajie · 06",city:"Breeze Alley Inn",cityCn:"张家界市区",name:"清风小巷客栈（永定区赵家苑2号巷）",addr:"湖南省张家界市永定区大庸路9号赵家苑2号巷",speech:"请带我去永定区大庸路9号赵家苑2号巷，清风小巷客栈，谢谢！",didi:"目的地：张家界市永定区大庸路9号赵家苑2号巷 清风小巷客栈",amapLng:"110.478975",amapLat:"29.127222",amapName:"张家界市区大庸路",baiduName:"张家界永定区大庸路"},
+  {seq:"Fenghuang · 07",city:"Fenghuang Hotel",cityCn:"凤凰古城",name:"灵犀江景精品民宿（凤凰古城231号）",addr:"湖南省湘西州凤凰县，凤凰古城黄金大宅231号，沱江边",speech:"请带我去凤凰古城黄金大宅231号，灵犀江景精品民宿，沱江边，谢谢！",didi:"目的地：凤凰县凤凰古城黄金大宅231号 灵犀江景精品民宿 沱江边",amapLng:"109.599861",amapLat:"27.943897",amapName:"凤凰古城",baiduName:"凤凰古城沱江"},
+  {seq:"Yangshuo · 08",city:"Yangshuo Hotel",cityCn:"阳朔",name:"阳朔江景酒店（西街·漓江边）",addr:"广西壮族自治区桂林市阳朔县滨江路25号，西街附近，漓江边",speech:"请带我去阳朔滨江路25号，西街附近漓江边的阳朔江景酒店，谢谢！",didi:"目的地：阳朔县滨江路25号 阳朔江景酒店 西街漓江边",amapLng:"110.496281",amapLat:"24.777969",amapName:"阳朔西街",baiduName:"阳朔漓江边"},
+  {seq:"Shanghai · 09",city:"Shanghai Hotel",cityCn:"上海",name:"城市便捷酒店（上海人民广场店）",addr:"上海市黄浦区，人民广场附近",speech:"请带我去黄浦区人民广场附近的城市便捷酒店，谢谢！",didi:"目的地：上海市黄浦区 城市便捷酒店 人民广场店",amapLng:"121.473701",amapLat:"31.229462",amapName:"上海人民广场",baiduName:"上海人民广场"},
+  {seq:"Shanghai · 10",city:"Free Tour People's Square",cityCn:"人民广场3号口",name:"人民广场地铁站3号出口（自由行集合点）",addr:"上海市黄浦区人民大道，人民广场地铁站3号出口，城市规划展示馆对面，人民大道与西藏中路交叉口",speech:"请带我去人民广场地铁站3号出口，城市规划展示馆对面，人民大道和西藏中路交叉口，谢谢！",didi:"目的地：上海市黄浦区人民广场地铁站3号出口 城市规划展示馆对面",amapLng:"121.473701",amapLat:"31.229462",amapName:"人民广场地铁站3号出口",baiduName:"上海人民广场3号出口"},
+  {seq:"Shanghai · 11",city:"Aeroport PVG",cityCn:"浦东机场",name:"上海浦东国际机场",addr:"上海市浦东新区迎宾大道，距市中心约45公里",speech:"我要赶飞机！请尽快送我去上海浦东国际机场，谢谢，很急！",didi:"目的地：上海浦东国际机场（PVG），浦东新区迎宾大道",amapLng:"121.805214",amapLat:"31.143378",amapName:"上海浦东国际机场",baiduName:"浦东国际机场"}
+];
+
+function amapUrl(d){return `https://uri.amap.com/navigation?to=${d.amapLng},${d.amapLat},${encodeURIComponent(d.amapName)}&mode=car&callnative=1`;}
+function baiduUrl(d){return `https://api.map.baidu.com/geocoder?address=${encodeURIComponent(d.name)}&output=html&src=xina2026`;}
+function copyText(text,el,msgEl){
+  navigator.clipboard.writeText(text).then(()=>flash(el,msgEl)).catch(()=>{
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);flash(el,msgEl);
+  });
+}
+function flash(el,msgEl){el.style.background='#d4edda';msgEl.style.display='block';setTimeout(()=>{el.style.background='';msgEl.style.display='none';},2000);}
+
+const grid=document.getElementById('taxiGrid');
+taxis.forEach((d,i)=>{
+  const card=document.createElement('div');
+  card.className='taxi-card';
+  card.innerHTML=`
+    <div class="taxi-hdr">
+      <div><div class="taxi-hdr-seq">${d.seq}</div><div class="taxi-hdr-city">${d.city}</div></div>
+      <div class="taxi-hdr-cn">${d.cityCn}</div>
+    </div>
+    <div class="taxi-body">
+      <div class="cn-name">${d.name}</div>
+      <div class="cn-addr">📍 ${d.addr}</div>
+      <div class="speech"><div class="speech-cn">${d.speech}</div></div>
+      <div class="qr-grid">
+        <div class="qr-item">
+          <div class="qr-lbl">Amap · 高德地图</div>
+          <div id="qa-${i}"></div>
+          <div class="qr-sublbl">高德地图导航</div>
+        </div>
+        <div class="qr-item">
+          <div class="qr-lbl">Baidu · 百度地图</div>
+          <div id="qb-${i}"></div>
+          <div class="qr-sublbl">百度地图导航</div>
+        </div>
+      </div>
+      <div class="didi-sec">
+        <div class="didi-hdr"><span class="didi-badge-el">DiDi 滴滴</span><span class="didi-lbl">Prem per copiar → enganxa a DiDi</span></div>
+        <div class="didi-txt" id="dd-${i}">${d.didi}</div>
+        <div class="copy-hint">👆 Prem per copiar · 点击复制</div>
+        <div class="copied-ok" id="dm-${i}">✓ Copiat! Enganxa a DiDi · 已复制！</div>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+  setTimeout(()=>{
+    try{new QRCode(document.getElementById(`qa-${i}`),{text:amapUrl(d),width:108,height:108,colorDark:"#1a1209",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+    try{new QRCode(document.getElementById(`qb-${i}`),{text:baiduUrl(d),width:108,height:108,colorDark:"#1a1209",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+    document.getElementById(`dd-${i}`).addEventListener('click',()=>copyText(d.didi,document.getElementById(`dd-${i}`),document.getElementById(`dm-${i}`)));
+  },80*i);
+});
+</script>
+</body>
+</html>
